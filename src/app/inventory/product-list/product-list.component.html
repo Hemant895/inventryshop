@@ -1,0 +1,97 @@
+<div class="dashboard-container">
+  <header class="dashboard-header glass-panel">
+    <div class="brand-sm">
+      <div class="logo"></div>
+      <h2>InventoryPro</h2>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-outline" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="action-bar glass-panel">
+      
+      <div class="search-filter">
+        <input 
+          type="text" 
+          class="form-control mb-mobile" 
+          placeholder="Search name or department..." 
+          [(ngModel)]="searchTerm" 
+          (ngModelChange)="applyFilters()" />
+
+        <select 
+          class="form-control mb-mobile" 
+          [(ngModel)]="filterCategory" 
+          (ngModelChange)="applyFilters()">
+          <option value="">All Categories</option>
+          <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary" routerLink="/inventory/add">
+        + Add Product
+      </button>
+
+    </div>
+
+    <div class="table-container glass-panel">
+      <table class="inventory-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Date Added</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="paginatedProducts.length === 0">
+            <td colspan="7" class="text-center no-records">
+              No Records Found
+            </td>
+          </tr>
+          <tr *ngFor="let p of paginatedProducts">
+            <td>{{ p.name }}</td>
+            <td>{{ p.department }}</td>
+            <td class="pill">{{ p.category }}</td>
+            <td>
+              <span [class]="p.quantity < 10 ? 'text-danger' : ''">
+                {{ p.quantity }}
+              </span>
+            </td>
+            <td>${{ p.price | number:'1.2-2' }}</td>
+            <td>{{ p.dateAdded | date:'mediumDate' }}</td>
+            <td class="actions-cell">
+              <button class="btn-icon" [routerLink]="['/inventory/edit', p.id]" title="Edit">✎</button>
+              <button class="btn-icon danger" (click)="deleteProduct(p.id)" title="Delete">🗑</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Pagination Controls -->
+      <div class="pagination" *ngIf="filteredProducts.length > 0">
+        <button 
+          class="btn btn-outline small" 
+          [disabled]="currentPage === 1" 
+          (click)="changePage(currentPage - 1)">
+          Prev
+        </button>
+        <span class="page-info">
+          Page {{ currentPage }} of {{ totalPages === 0 ? 1 : totalPages }}
+        </span>
+        <button 
+          class="btn btn-outline small" 
+          [disabled]="currentPage >= totalPages" 
+          (click)="changePage(currentPage + 1)">
+          Next
+        </button>
+      </div>
+
+    </div>
+  </main>
+</div>

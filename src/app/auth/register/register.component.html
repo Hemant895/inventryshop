@@ -1,0 +1,39 @@
+<div class="auth-container">
+  <div class="auth-card glass-panel">
+    <div class="brand">
+      <div class="logo"></div>
+      <h2>InventoryPro</h2>
+    </div>
+    
+    <h3>Create Account</h3>
+    <p class="subtitle">Sign up to manage your inventory.</p>
+
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" formControlName="username" class="form-control" autocomplete="off" />
+        <small class="error-text" *ngIf="registerForm.get('username')?.invalid && registerForm.get('username')?.touched">
+          Username is required
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" formControlName="password" class="form-control" />
+        <small class="error-text" *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+          Password must be at least 6 characters
+        </small>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" [disabled]="registerForm.invalid">Register</button>
+      
+      <p class="switch-auth">
+        Already have an account? <a routerLink="/login">Log in</a>
+      </p>
+    </form>
+  </div>
+</div>

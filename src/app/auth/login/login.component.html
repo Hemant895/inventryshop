@@ -1,0 +1,33 @@
+<div class="auth-container">
+  <div class="auth-card glass-panel">
+    <div class="brand">
+      <div class="logo"></div>
+      <h2>InventoryPro</h2>
+    </div>
+    
+    <h3>Welcome Back</h3>
+    <p class="subtitle">Enter your credentials to access the inventory.</p>
+
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" formControlName="username" class="form-control" autocomplete="off" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" formControlName="password" class="form-control" />
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" [disabled]="loginForm.invalid">Sign In</button>
+      
+      <p class="switch-auth">
+        Don't have an account? <a routerLink="/register">Register here</a>
+      </p>
+    </form>
+  </div>
+</div>
